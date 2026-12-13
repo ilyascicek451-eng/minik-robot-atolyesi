@@ -49,13 +49,9 @@ export class ArrowTile extends Phaser.GameObjects.Container {
 
     this.add(this.buildArrowGraphic());
 
-    const hit = this.scene.add.zone(0, 0, size, size)
-      .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true, draggable: this.mode === 'palette' });
-    this.add(hit);
-    (this as any).hitZone = hit;
-
+    // Dokunma alanı: konteynerin kendisi
     this.setSize(size, size);
+    this.setInteractive({ useHandCursor: true });
   }
 
   private buildArrowGraphic(): Phaser.GameObjects.Graphics {
@@ -165,10 +161,11 @@ export class ArrowTile extends Phaser.GameObjects.Container {
 
   /** Sequence'e eklendiğinde otomatik animasyon (puf). */
   playPopIn(): void {
+    const target = this.scale;
     this.setScale(0);
     this.scene.tweens.add({
       targets: this,
-      scale: 1,
+      scale: target,
       duration: 260,
       ease: 'Back.Out'
     });

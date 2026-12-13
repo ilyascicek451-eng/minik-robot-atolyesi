@@ -332,10 +332,6 @@ export class WorkshopScene extends Phaser.Scene {
 
       // Kilitliyse dokununca geri bildirim
       if (locked) {
-        part.setInteractive(
-          new Phaser.Geom.Rectangle(-tileSize / 2, -tileSize / 2, tileSize, tileSize),
-          Phaser.Geom.Rectangle.Contains
-        );
         part.on('pointerup', () => this.showLockedFeedback(def.unlockStars, def.premiumOnly));
       }
 

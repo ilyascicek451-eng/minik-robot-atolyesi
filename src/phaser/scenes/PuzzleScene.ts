@@ -690,6 +690,7 @@ export class PuzzleScene extends Phaser.Scene {
       const firstTime = !SaveSystem.isLevelCompleted(this.levelId);
       SaveSystem.markLevelCompleted(this.levelId);
       SaveSystem.addStars(totalReward);
+      this.game.events.emit('ui:starsChanged');
 
       AudioSystem.play('sfx_success');
       this.robot.playHappy();

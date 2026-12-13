@@ -70,12 +70,9 @@ export class Part extends Phaser.GameObjects.Container {
       this.add(needText);
     }
 
-    // Dokunma alanı
-    const hit = this.scene.add.zone(0, 0, size, size)
-      .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true, draggable: !this.locked });
-    this.add(hit);
-    (this as any).hitZone = hit;
+    // Dokunma alanı: konteynerin kendisi (iç bölge dokunuşu yutmasın)
+    this.setSize(size, size);
+    this.setInteractive({ useHandCursor: true });
   }
 
   private buildPreview(): Phaser.GameObjects.GameObject {
@@ -152,11 +149,6 @@ export class Part extends Phaser.GameObjects.Container {
 
   private enableDragging(): void {
     if (this.locked) return;
-    this.setSize(Part.SIZE, Part.SIZE);
-    this.setInteractive(
-      new Phaser.Geom.Rectangle(-Part.SIZE / 2, -Part.SIZE / 2, Part.SIZE, Part.SIZE),
-      Phaser.Geom.Rectangle.Contains
-    );
     this.scene.input.setDraggable(this);
 
     this.on('dragstart', (_p: Phaser.Input.Pointer) => {

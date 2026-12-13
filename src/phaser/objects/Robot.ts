@@ -199,7 +199,6 @@ export class Robot extends Phaser.GameObjects.Container {
 
   playIdle(): void {
     this.stopIdle();
-    this.setScale(1);
     this.idleTween = this.scene.tweens.add({
       targets: this,
       y: this.y - 6,
