@@ -1,0 +1,37 @@
+# Test APK (debug-signed, not for Play): builds the web game, wraps it with Capacitor, publishes the APK as a release.
+name: Test APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/android.yml", "src/**", "index.html", "package.json", "capacitor.config.ts"]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap add android
+      - run: npx cap sync android
+      - name: Portrait only
+        run: sed -i 's/<activity /<activity android:screenOrientation="portrait" /' android/app/src/main/AndroidManifest.xml
+      - run: cd android && ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk minik-robot-atolyesi-test.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test-apk-${{ github.run_number }}
+          name: Test APK ${{ github.run_number }}
+          body: Test sürümü (debug imzalı). Play Store için değildir.
+          prerelease: true
+          files: minik-robot-atolyesi-test.apk
