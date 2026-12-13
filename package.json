@@ -1,0 +1,26 @@
+{
+  "name": "minik-robot-atolyesi",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Minik Robot Atölyesi — 4-8 yaş için robot yapma + bulmaca oyunu",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "cap:sync": "npx cap sync",
+    "cap:android": "npx cap add android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "phaser": "^3.80.1",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/haptics": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.0"
+  }
+}
